@@ -1,0 +1,175 @@
+.city,
+.train,
+.rules,
+.image,
+.ball-rules {
+  position: relative;
+  overflow: hidden;
+}
+
+.cloud,
+.image .floating-img {
+  position: absolute;
+  z-index: 2;
+  width: var(--cloud-width, 120px);
+  height: auto;
+  opacity: var(--cloud-opacity, 1);
+  pointer-events: none;
+
+  top: var(--cloud-top, auto);
+  left: var(--cloud-left, auto);
+  right: var(--cloud-right, auto);
+  bottom: var(--cloud-bottom, auto);
+}
+
+/* -----------------------------
+   CITY
+   3 clouds, all are the last 3 img tags
+------------------------------ */
+
+.city > .cloud:nth-last-of-type(3) {
+  --cloud-width: 95px;
+  --cloud-top: 5%;
+  --cloud-right: 1%;
+}
+
+.city > .cloud:nth-last-of-type(2) {
+  --cloud-width: 95px;
+  --cloud-top: 18%;
+  --cloud-right: 10%;
+}
+
+.city > .cloud:nth-last-of-type(1) {
+  --cloud-width: 115px;
+  --cloud-top: 1%;
+  --cloud-left: 10%;
+}
+
+/* -----------------------------
+   TRAIN
+   4 clouds, all are the last 4 img tags
+------------------------------ */
+
+.train > .cloud:nth-last-of-type(4) {
+  --cloud-width: 90px;
+  --cloud-top: 6%;
+  --cloud-left: 8%;
+}
+
+.train > .cloud:nth-last-of-type(3) {
+  --cloud-width: 105px;
+  --cloud-top: 14%;
+  --cloud-right: 24%;
+}
+
+.train > .cloud:nth-last-of-type(2) {
+  --cloud-width: 80px;
+  --cloud-top: 18%;
+  --cloud-left: 0%;
+}
+
+.train > .cloud:nth-last-of-type(1) {
+  --cloud-width: 120px;
+  --cloud-top: 26%;
+  --cloud-right: 22%;
+}
+
+/* -----------------------------
+   BALL RULES
+   There are 4 img tags total:
+   1) rules decor
+   2) cloud
+   3) cloud
+   4) bg
+   So clouds are 3rd and 2nd from the end
+------------------------------ */
+
+.ball-rules > .cloud:nth-last-of-type(3) {
+  --cloud-width: 85px;
+  --cloud-top: 25%;
+  --cloud-left: 40%;
+}
+
+.ball-rules > .cloud:nth-last-of-type(2) {
+  --cloud-width: 110px;
+  --cloud-top: 5%;
+  --cloud-left: 12%;
+}
+
+/* -----------------------------
+   IMAGE
+   In your HTML this is .floating-img, not .cloud
+------------------------------ */
+
+.image > .floating-img {
+  --cloud-width: 100px;
+  --cloud-top: 12%;
+  --cloud-right: 10%;
+}
+
+/* -----------------------------
+   FLOAT ANIMATIONS
+------------------------------ */
+
+@keyframes cloudFloatA {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg); }
+  20%  { transform: translate3d(2px, -3px, 0) rotate(-0.4deg); }
+  45%  { transform: translate3d(-3px, 2px, 0) rotate(0.5deg); }
+  70%  { transform: translate3d(3px, 1px, 0) rotate(-0.3deg); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+
+@keyframes cloudFloatB {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg); }
+  25%  { transform: translate3d(-2px, -2px, 0) rotate(0.3deg); }
+  50%  { transform: translate3d(3px, 2px, 0) rotate(-0.5deg); }
+  75%  { transform: translate3d(-1px, 3px, 0) rotate(0.2deg); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+
+@keyframes cloudFloatC {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg); }
+  18%  { transform: translate3d(1px, -4px, 0) rotate(-0.2deg); }
+  42%  { transform: translate3d(-4px, 1px, 0) rotate(0.4deg); }
+  73%  { transform: translate3d(2px, 3px, 0) rotate(-0.4deg); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+
+@keyframes cloudFloatD {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg); }
+  22%  { transform: translate3d(3px, -1px, 0) rotate(0.2deg); }
+  48%  { transform: translate3d(-2px, 3px, 0) rotate(-0.3deg); }
+  76%  { transform: translate3d(2px, -3px, 0) rotate(0.4deg); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+}
+
+.cloud:nth-of-type(4n + 1),
+.image .floating-img {
+  animation: cloudFloatA 4.7s ease-in-out infinite;
+}
+
+.cloud:nth-of-type(4n + 2) {
+  animation: cloudFloatB 5.9s ease-in-out infinite;
+}
+
+.cloud:nth-of-type(4n + 3) {
+  animation: cloudFloatC 6.4s ease-in-out infinite;
+}
+
+.cloud:nth-of-type(4n) {
+  animation: cloudFloatD 5.2s ease-in-out infinite;
+}
+
+.cloud:nth-of-type(1) { animation-delay: -0.8s; }
+.cloud:nth-of-type(2) { animation-delay: -2.1s; }
+.cloud:nth-of-type(3) { animation-delay: -1.4s; }
+.cloud:nth-of-type(4) { animation-delay: -3.2s; }
+.cloud:nth-of-type(5) { animation-delay: -0.3s; }
+.cloud:nth-of-type(6) { animation-delay: -2.7s; }
+.cloud:nth-of-type(7) { animation-delay: -1.1s; }
+.cloud:nth-of-type(8) { animation-delay: -3.8s; }
+
+.image .floating-img {
+  animation-delay: -1.6s;
+}
+

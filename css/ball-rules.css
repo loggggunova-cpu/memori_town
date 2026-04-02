@@ -1,0 +1,152 @@
+.ball-rules {
+  min-height: 420px;
+}
+
+.ball-rules .city-scallop {
+  height: 100%;
+  padding: 28px 28px 20px;
+  background: linear-gradient(180deg, #e7bfd2 0%, #c6b9e2 52%, #bcc8d6 100%);
+  overflow: hidden;
+}
+
+.ball-rules-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr 1fr;
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "cloud-large cloud-small decor"
+    "content     content     decor";
+  height: 100%;
+  width: 100%;
+  column-gap: 16px;
+  row-gap: 18px;
+  align-items: start;
+}
+
+.rules-cloud {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  align-self: start;
+}
+
+.rules-cloud-large {
+  grid-area: cloud-large;
+  max-width: 330px;
+  justify-self: start;
+}
+
+.rules-cloud-small {
+  grid-area: cloud-small;
+  max-width: 210px;
+  justify-self: start;
+  align-self: center;
+  margin-top: 24px;
+}
+
+.rules-decor {
+  grid-area: decor;
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  justify-self: end;
+  align-self: start;
+  opacity: 0.9;
+}
+
+.ball-rules-content {
+  grid-area: content;
+  align-self: end;
+  
+  padding-left: 28px;
+  padding-bottom: 12px;
+}
+
+.ball-rules-title .text {
+  margin: 0 0 28px;
+  color: #fffdf8;
+  font-size: clamp(42px, 4vw, 60px);
+  font-weight: 700;
+  line-height: 0.95;
+}
+
+.ball-rules-text .text {
+  color: #fffdf8;
+  font-size: clamp(22px, 2vw, 32px);
+  font-weight: 700;
+  line-height: 1.22;
+}
+
+@media (max-width: 1100px) {
+  .ball-rules {
+    min-height: 360px;
+  }
+
+  .ball-rules-grid {
+    grid-template-columns: 1fr 0.8fr;
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      "cloud-large decor"
+      "cloud-small decor"
+      "content     content";
+    row-gap: 14px;
+  }
+
+  .rules-cloud-large {
+    max-width: 150px;
+  }
+
+  .rules-cloud-small {
+    max-width: 70px;
+    margin-top: 0;
+  }
+
+  .rules-decor {
+    max-width: 180px;
+  }
+
+  .ball-rules-content {
+    padding-left: 12px;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 700px) {
+  .ball-rules .city-scallop {
+    padding: 20px 18px 18px;
+  }
+
+  .ball-rules-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto;
+    grid-template-areas:
+      "decor"
+      "cloud-large"
+      "cloud-small"
+      "content";
+    row-gap: 12px;
+  }
+
+  .rules-decor {
+    justify-self: end;
+    max-width: 100px;
+  }
+
+  .rules-cloud-large {
+    max-width: 120px;
+  }
+
+  .rules-cloud-small {
+    max-width: 60px;
+  }
+
+  .ball-rules-content {
+    padding-left: 0;
+    padding-bottom: 0;
+  }
+
+  .ball-rules-title .text {
+    margin-bottom: 18px;
+  }
+}

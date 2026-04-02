@@ -1,0 +1,104 @@
+@font-face {
+    font-family: 'Fira Sans';
+    src: url("../fonts/firasans_bold.ttf");
+    font-weight: 700;
+}
+
+@font-face {
+    font-family: 'Fira Sans';
+    src: url("../fonts/firasans_extrabold.ttf");
+    font-weight: 800;
+}
+
+@font-face {
+    font-family: 'Fira Sans';
+    src: url("../fonts/firasans_medium.ttf");
+    font-weight: 500;
+}
+
+h1 {
+font-family: 'Fira Sans';
+font-style: normal;
+font-weight: 800;
+/* font-size: 57.0259px; */
+/* line-height: 68px; */
+color: #FFFFFF;
+}
+
+
+h2 {
+font-family: 'Fira Sans';
+font-style: normal;
+font-weight: 800;
+/* font-size: 37.0781px; */
+/* line-height: 68px; */
+color: #FFFFFF;
+}
+
+p {
+font-family: 'Fira Sans';
+font-style: normal;
+font-weight: 500;
+/* font-size: 30.2958px; */
+/* line-height: 36px; */
+color: #FFFDFE;
+}
+
+.text-align-center {
+    text-align: center;
+}
+
+.boat-number-text {
+  position: absolute;
+  width: 148.89px;
+  height: 56.65px;
+  bottom: 0;
+  right:-40px;
+  z-index: 1;
+  font-family: "Martian Mono", monospace;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 20.3557px;
+  line-height: 24px;
+  text-align: center;
+  color: #ffffff;
+  text-shadow: 0 2.42015px 2.42015px rgba(0, 0, 0, 0.25);
+  transform: rotate(90deg);
+  transform-origin: center;
+  z-index: 10;
+}
+
+.baloon-number-text {
+  position: absolute;
+  bottom: 0;
+  right: -40px;
+  width: 149.11px;
+  height: 59.03px;
+  
+  font-family: "Martian Mono", monospace;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 20.3557px;
+  line-height: 24px;
+  text-align: center;
+  color: #eac5d7;
+  transform: rotate(90deg);
+  transform-origin: center;
+}
+
+.generator-number-text {
+  position: absolute;
+  width: 128.41px;
+  height: 50.41px;
+  bottom: 30px;
+  right: 0;
+  font-family: "Martian Mono", monospace;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 20.3557px;
+  line-height: 24px;
+  text-align: center;
+  color: #ffffff;
+  transform: rotate(90deg);
+  transform-origin: center;
+}

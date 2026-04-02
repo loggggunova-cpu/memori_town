@@ -1,0 +1,8 @@
+<svg width="259" height="276" viewBox="0 0 259 276" fill="none" xmlns="http://www.w3.org/2000/svg" class="fader-knobs" aria-hidden="true">
+<line x1="233.143" y1="275.672" x2="233.143" y2="1.02724" stroke="white" stroke-width="5.12397"></line>
+<line x1="134.761" y1="275.672" x2="134.756" y2="0.00250157" stroke="white" stroke-width="5.12397"></line>
+<line x1="27.159" y1="275.672" x2="27.1841" y2="0.00201022" stroke="#FFFAFA" stroke-width="5.12397"></line>
+<rect x="256.146" y="229.681" width="49.5824" height="17.0251" transform="rotate(179.8 256.146 229.681)" fill="#D5C4F1" stroke="white" stroke-width="5.12397"></rect>
+<rect x="161.865" y="193.814" width="49.5824" height="17.0251" transform="rotate(179.8 161.865 193.814)" fill="#D5C4F1" stroke="white" stroke-width="5.12397"></rect>
+<rect x="52.2125" y="259.4" width="49.5824" height="17.0251" transform="rotate(179.8 52.2125 259.4)" fill="#D5C4F1" stroke="white" stroke-width="5.12397"></rect>
+</svg>

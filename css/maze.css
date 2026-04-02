@@ -1,0 +1,30 @@
+.maze-game {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  background: transparent;
+}
+
+#maze-canvas {
+  display: block;
+  width: 80%;
+  height: auto;
+  margin: auto; 
+  max-width: 700px;
+  border-radius: 8px;
+}
+
+.maze-info {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--color-text-secondary, rgba(255, 255, 255, 0.8));
+}
+
+.maze-content .text {
+  padding-top: 24px;
+  color: #fffdf8;
+  font-size: clamp(24px, 2.6vw, 44px);
+  font-weight: 700;
+  line-height: 1;
+  
+}

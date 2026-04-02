@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta property="og:title" content="Город забытых кадров. Интерактивный веб-плакат" />
+    <meta name="description"
+        content="Интерактивный веб-плакат о городе забытых кадров: архивный поезд, случайные воспоминания, лабиринт затерянных моментов и атмосфера путешествия во времени." />
+    <meta name="keywords"
+        content="веб-плакат, интерактивный плакат, город забытых кадров, архивный поезд, воспоминания, лабиринт, путешествие во времени, веб-арт" />
+    <meta property="og:description"
+        content="Интерактивный веб-плакат о городе забытых кадров: архивный поезд, случайные воспоминания, лабиринт затерянных моментов и атмосфера путешествия во времени.">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Город забытых кадров. Интерактивный веб-плакат</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="icon" type="image/png" href="./img/favicon.png">
+</head>
+
+<body>
+    <div class="wrapper">
+        <div class="layout">
+            <!-- City Chart Section -->
+            <div class="city">
+                <div class="scallop-wrapper city-scallop" style="
+                     --scallop-color: #f4d5e8;
+
+                    --cut-depth: 1.25;
+  
+    --ellipse-ratio: 1.2;
+
+    --horizontal-radius: 6px;
+    --horizontal-gap: 6px;
+    --horizontal-start: 16px;
+    --horizontal-end: 16px;
+
+    --vertical-radius: 4px;
+    --vertical-gap: 2px;
+    --vertical-start: 16px;
+    --vertical-end: 16px;
+                ">
+                    <div class="scallop-wrapper__edge-top"></div>
+                    <div class="scallop-wrapper__edge-right"></div>
+                    <div class="scallop-wrapper__edge-bottom"></div>
+                    <div class="scallop-wrapper__edge-left"></div>
+
+                    <div class="city-label">
+                        <img src="./img/welcome-board.svg" alt="" class="city-label-bg" />
+                        <span>Добро пожаловать в город забытых кадров</span>
+                    </div>
+                    <div class="svg-slot" data-svg="./img/city.svg" data-svg-class="city-img city-svg"></div>
+                    <div class="svg-slot film" data-svg="./img/film.svg" data-svg-class="film-strip-svg"></div>
+                    <div class="city-lantern-wrap">
+                        <img src="./img/lantern.svg" alt="Lantern" class="city-lantern city-lantern-body" />
+                        <img src="./img/left-lantern-light.svg" alt=""
+                            class="city-lantern city-lantern-light city-lantern-light-left" />
+                        <img src="./img/right-lantern-light.svg" alt=""
+                            class="city-lantern city-lantern-light city-lantern-light-right" />
+                    </div>
+                    <img src="./img/cloud.svg" alt="" class="cloud" />
+                    <img src="./img/cloud.svg" alt="" class="cloud" />
+                    <img src="./img/cloud.svg" alt="" class="cloud" />
+                </div>
+            </div>
+
+            <!-- Train Section -->
+            <div id="train" class="train ticket-number">
+
+                <div class="scallop-wrapper train-scallop" style="
+                    --scallop-color: #f4d5e8;
+    
+      --cut-depth: 1.25;
+  --horizontal-cut-depth: 0.8;
+  --vertical-cut-depth: 1.6;
+    --ellipse-ratio: 1.2;
+
+    --horizontal-radius: 6px;
+    --horizontal-gap: 6px;
+    --horizontal-start: 16px;
+    --horizontal-end: 16px;
+
+    --vertical-radius: 4px;
+    --vertical-gap: 2px;
+    --vertical-start: 16px;
+    --vertical-end: 16px;
+                ">
+                    <div class="scallop-wrapper__edge-top"></div>
+                    <div class="scallop-wrapper__edge-right"></div>
+                    <div class="scallop-wrapper__edge-bottom"></div>
+                    <div class="scallop-wrapper__edge-left"></div>
+
+                    <img src="./img/train-background.svg" alt="Train" class="section-bg-train" />
+                    <img src="./img/train-stop.svg" alt="Train" class="train-main-img train-stop-image" />
+                    <img src="./img/train.svg" alt="Train" class="train-main-img train-image" />
+                    <img src="./img/cloud.svg" alt="" class="cloud" />
+                    <img src="./img/cloud.svg" alt="" class="cloud" />
+                    <img src="./img/cloud.svg" alt="" class="cloud" />
+                    <img src="./img/cloud.svg" alt="" class="cloud" />
+
+                    <div class="section-title">
+                        <h2 class="text">АРХИВНЫЙ ПОЕЗД</h2>
+                    </div>
+                    <div class="section-text">
+                        <span class="text">Исследуйте путь через пространство и время</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rules Section -->
+            <div class="rules">
+                <div class="scallop-wrapper rules-scallop" style="
+   --scallop-color: #f4d5e8;
+    --cut-depth: 1;
+    --ellipse-ratio: 1.2;
+
+    --horizontal-radius: 5px;
+    --horizontal-gap: 5px;
+    --horizontal-start: 16px;
+    --horizontal-end: 16px;
+
+    --vertical-radius: 3px;
+    --vertical-gap: 1px;
+    --vertical-start: 16px;
+    --vertical-end: 16px;
+                ">
+                    <div class="scallop-wrapper__edge-top"></div>
+                    <div class="scallop-wrapper__edge-right"></div>
+                    <div class="scallop-wrapper__edge-bottom"></div>
+                    <div class="scallop-wrapper__edge-left"></div>
+
+                    <img src="./img/rules-decor.svg" alt="" class="rules-decor" />
+                    <div class="section-title">
+                        <h2 class="text">Правила</h2>
+                    </div>
+
+                    <div class="section-text">
+                        <span class="text">
+                            Поезд должен доставить воспоминания до архива вовремя, чтобы успеть его прочитать.<br><br>
+                            Используй стрелки на пульте, чтобы управлять его движением.<br><br>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Control Panel -->
+            <div class="control">
+                <div class="scallop-wrapper city-scallop" style="
+                               --scallop-color: #f4d5e8;
+    
+      --cut-depth: 1.25;
+  --horizontal-cut-depth: 0.8;
+  --vertical-cut-depth: 1.6;
+    --ellipse-ratio: 1.2;
+
+    --horizontal-radius: 6px;
+    --horizontal-gap: 6px;
+    --horizontal-start: 16px;
+    --horizontal-end: 16px;
+
+    --vertical-radius: 4px;
+    --vertical-gap: 2px;
+    --vertical-start: 16px;
+    --vertical-end: 16px;
+                ">
+                    <div class="scallop-wrapper__edge-top"></div>
+                    <div class="scallop-wrapper__edge-right"></div>
+                    <div class="scallop-wrapper__edge-bottom"></div>
+                    <div class="scallop-wrapper__edge-left"></div>
+
+                    <div class="control-panel scalloped">
+                        <div class="svg-slot" data-svg="./img/train-controls-left.svg"
+                            data-svg-class="control-part growth-arrow-svg">
+                        </div>
+                        <div class="svg-slot" data-svg="./img/fader-knobs.svg"
+                            data-svg-class="control-part fader-knobs">
+                        </div>
+                        <div class="arrows">
+                            <button type="button" class="train-button train-button-left">
+                                <img src="./img/left-arrow.svg" alt="Train controls" class="control-part" />
+                            </button>
+                            <button type="button" class="train-button train-button-right">
+                                <img src="./img/right-arrow.svg" alt="Train controls" class="control-part" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Image/Photo Section -->
+            <div class="image">
+                <img src="./img/cinema.svg" alt="Cinema" class="cinema-img" />
+            </div>
+
+            <!-- Ball Machine Rules -->
+            <div class="ball-section">
+                <div class="ball-rules">
+                    <div class="scallop-wrapper city-scallop" style="
+        --scallop-color: #f4d5e8;
+
+        --cut-depth: 1.25;
+        --horizontal-cut-depth: 0.8;
+        --vertical-cut-depth: 1.6;
+        --ellipse-ratio: 1.2;
+
+        --horizontal-radius: 6px;
+        --horizontal-gap: 6px;
+        --horizontal-start: 16px;
+        --horizontal-end: 16px;
+
+        --vertical-radius: 4px;
+        --vertical-gap: 2px;
+        --vertical-start: 16px;
+        --vertical-end: 16px;
+      ">
+                        <div class="scallop-wrapper__edge-top"></div>
+                        <div class="scallop-wrapper__edge-right"></div>
+                        <div class="scallop-wrapper__edge-bottom"></div>
+                        <div class="scallop-wrapper__edge-left"></div>
+
+                        <div class="ball-rules-grid">
+                            <img src="./img/cloud.svg" alt="" class="rules-cloud rules-cloud-large" />
+                            <img src="./img/cloud.svg" alt="" class="rules-cloud rules-cloud-small" />
+                            <img src="./img/rules-decor.svg" alt="" class="rules-decor" />
+
+                            <div class="ball-rules-content">
+                                <div class="ball-rules-title">
+                                    <h2 class="text">Правила</h2>
+                                </div>
+
+                                <div class="ball-rules-text">
+                                    <span class="text">
+                                        Все воспоминания перемешались<br />
+                                        Нажми на шар, чтобы вспомнить один из моментов
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="cards">
+                    <div class="card">
+                        <div class="scallop-wrapper card-scallop" style="
+        --scallop-color: #f4d5e8;
+        --cut-depth: 1.25;
+        --horizontal-cut-depth: 0.8;
+        --vertical-cut-depth: 1.6;
+        --ellipse-ratio: 1.2;
+        --horizontal-radius: 6px;
+        --horizontal-gap: 6px;
+        --horizontal-start: 16px;
+        --horizontal-end: 16px;
+        --vertical-radius: 4px;
+        --vertical-gap: 2px;
+        --vertical-start: 16px;
+        --vertical-end: 16px;
+        background-color: white;
+        padding: 12px;
+    ">
+                            <div class="scallop-wrapper__edge-top"></div>
+                            <div class="scallop-wrapper__edge-right"></div>
+                            <div class="scallop-wrapper__edge-bottom"></div>
+                            <div class="scallop-wrapper__edge-left"></div>
+
+                            <div class="scallop-wrapper card-scallop" style="
+            --scallop-color: white;
+            --cut-depth: 1.25;
+            --horizontal-cut-depth: 0.8;
+            --vertical-cut-depth: 1.6;
+            --ellipse-ratio: 1.2;
+            --horizontal-radius: 6px;
+            --horizontal-gap: 6px;
+            --horizontal-start: 16px;
+            --horizontal-end: 16px;
+            --vertical-radius: 4px;
+            --vertical-gap: 2px;
+            --vertical-start: 16px;
+            --vertical-end: 16px;
+            background: linear-gradient(180deg, #ecb860, #fdf5ea);
+            padding: 20px;
+        ">
+                                <div class="scallop-wrapper__edge-top"></div>
+                                <div class="scallop-wrapper__edge-right"></div>
+                                <div class="scallop-wrapper__edge-bottom"></div>
+                                <div class="scallop-wrapper__edge-left"></div>
+
+
+
+                                <div class="card-inner">
+                                    <div class="card-face card-front-face">
+                                        <span class="boat-number-text">1689</span>
+                                        <div class="boat-scene">
+                                            <div class="boat-scene-water"></div>
+                                            <img src="./img/bg-light.svg" alt="" class="boat-scene-light" />
+                                            <img src="./img/boat-raw.svg" alt="Card 2" class="boat-scene-boat" />
+                                        </div>
+
+                                    </div>
+
+                                    <div class="card-face card-back-face">
+                                        <div class="card-text">
+                                            <span class="text">
+                                                Легкое покачивание лодки, теплый воздух и наслаждение тихим моментом
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="scallop-wrapper card-scallop" style="
+            --scallop-color: #f4d5e8;
+            --cut-depth: 1.25;
+            --horizontal-cut-depth: 0.8;
+            --vertical-cut-depth: 1.6;
+            --ellipse-ratio: 1.2;
+            --horizontal-radius: 6px;
+            --horizontal-gap: 6px;
+            --horizontal-start: 16px;
+            --horizontal-end: 16px;
+            --vertical-radius: 4px;
+            --vertical-gap: 2px;
+            --vertical-start: 16px;
+            --vertical-end: 16px;
+            background-color: white;
+            padding: 12px;
+        ">
+                            <div class="scallop-wrapper__edge-top"></div>
+                            <div class="scallop-wrapper__edge-right"></div>
+                            <div class="scallop-wrapper__edge-bottom"></div>
+                            <div class="scallop-wrapper__edge-left"></div>
+
+                            <div class="scallop-wrapper card-scallop" style="
+                --scallop-color: white;
+                --cut-depth: 1.25;
+                --horizontal-cut-depth: 0.8;
+                --vertical-cut-depth: 1.6;
+                --ellipse-ratio: 1.2;
+                --horizontal-radius: 6px;
+                --horizontal-gap: 6px;
+                --horizontal-start: 16px;
+                --horizontal-end: 16px;
+                --vertical-radius: 4px;
+                --vertical-gap: 2px;
+                --vertical-start: 16px;
+                --vertical-end: 16px;
+                background: linear-gradient(180deg, #ebcad9, white);
+                padding: 20px;
+            ">
+                                <div class="scallop-wrapper__edge-top"></div>
+                                <div class="scallop-wrapper__edge-right"></div>
+                                <div class="scallop-wrapper__edge-bottom"></div>
+                                <div class="scallop-wrapper__edge-left"></div>
+
+
+
+                                <div class="card-inner">
+                                    <div class="card-face card-front-face">
+                                        <span class="baloon-number-text">1738</span>
+                                        <img src="./img/baloon-raw.svg" alt="Card 1" class="card-bg-img card-front" />
+                                    </div>
+                                    <div class="card-face card-back-face">
+
+
+                                        <div class="card-text">
+                                            <span class="text">
+                                                Легкое покачивание лодки, теплый воздух и наслаждение тихим моментом
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ball-machine">
+
+                    <div class="scallop-wrapper city-scallop" style="
+        --scallop-color: #f4d5e8;
+
+        --cut-depth: 1.6;
+        --ellipse-ratio: 1.2;
+
+        --horizontal-radius: 6px;
+        --horizontal-gap: 6px;
+        --horizontal-start: 16px;
+        --horizontal-end: 16px;
+
+        --vertical-radius: 6px;
+        --vertical-gap: 6px;
+        --vertical-start: 16px;
+        --vertical-end: 16px;
+        background: #d9c9f1;
+      ">
+                        <span class="generator-number-text">1685</span>
+                        <div class="scallop-wrapper__edge-top"></div>
+                        <div class="scallop-wrapper__edge-right"></div>
+                        <div class="scallop-wrapper__edge-bottom"></div>
+                        <div class="scallop-wrapper__edge-left"></div>
+                        <div class="ball-machine-wrapper">
+
+                            <div class="section-title">
+                                <h2 class="text text-align-center">Генератор случайных воспоминаний</h2>
+                            </div>
+
+                            <div class="ball-machine-wrap svg-slot" data-svg="./img/ball-machine.svg"
+                                data-svg-class="ball-machine"></div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Maze -->
+            <div class="maze">
+                <div class="scallop-wrapper city-scallop" style="
+                    --scallop-color: #f4d5e8;
+                    --cut-depth: 1.25;
+                    --ellipse-ratio: 2;
+                    --horizontal-radius: 13px;
+                    --horizontal-gap: 8px;
+                    --horizontal-start: 34px;
+                    --horizontal-end: 28px;
+                    --vertical-radius: 10px;
+                    --vertical-gap: 5px;
+                    --vertical-start: 30px;
+                    --vertical-end: 34px;
+                ">
+                    <div class="scallop-wrapper__edge-top"></div>
+                    <div class="scallop-wrapper__edge-right"></div>
+                    <div class="scallop-wrapper__edge-bottom"></div>
+                    <div class="scallop-wrapper__edge-left"></div>
+
+                    <div class="maze-content">
+                        <h2 class="text">Лабиринт затерянных моментов</h2>
+                    </div>
+
+                    <div class="maze-game">
+                        <canvas id="maze-canvas"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Maze Rules -->
+            <div class="maze-rules">
+                <div class="scallop-wrapper city-scallop" style="
+    --scallop-color: #f4d5e8;
+    --cut-depth: 1.25;
+    --ellipse-ratio: 2;
+    --horizontal-radius: 2px;
+    --horizontal-gap: 1px;
+    --horizontal-start: 34px;
+    --horizontal-end: 28px;
+    --vertical-radius: 7px;
+    --vertical-gap: 2px;
+    --vertical-start: 30px;
+    --vertical-end: 34px;
+  ">
+                    <div class="scallop-wrapper__edge-top"></div>
+                    <div class="scallop-wrapper__edge-right"></div>
+                    <div class="scallop-wrapper__edge-bottom"></div>
+                    <div class="scallop-wrapper__edge-left"></div>
+
+                    <div class="maze-rules-grid">
+                        <div class="maze-rules-title">
+                            <h2 class="maze-rules-heading">Правила</h2>
+                        </div>
+
+                        <img src="./img/rules-decor.svg" alt="" class="maze-rules-decor">
+
+                        <div class="maze-rules-text">
+                            <p class="maze-rules-copy">
+                                Не дай воспоминанию затеряться.
+                                Используй стрелки на клавиатуре для передвижения
+                            </p>
+                        </div>
+
+                        <img src="./img/cloud.svg" alt="" class="maze-cloud maze-cloud-small">
+                        <img src="./img/cloud.svg" alt="" class="maze-cloud maze-cloud-large">
+                    </div>
+                </div>
+            </div>
+            <!-- Decorations -->
+            <div class="decorations">
+                <img class="photo-card" src="./img/photo.svg" alt="">
+                <img class="photo-camera" src="./img/camera.svg" alt="">
+            </div>
+            <!-- Footer -->
+            <!-- <div class="footer">
+                <img src="./img/footer-stamp-bg.svg" alt="Footer" class="section-bg-img" />
+                <img src="./img/footer-text.svg" alt="">
+                <div class="footer-title"><span class="text">HSE ART AND DESIGN SCHOOL</span></div>
+                <div class="footer-photos" id="footer-photos">
+                    <div class="footer-photo" data-name="kamilla">
+                        <img src="./img/kamilla.png" alt="Kamilla" />
+                    </div>
+                    <div class="footer-photo" data-name="ekaterina">
+                        <img src="./img/ekaterina.png" alt="Ekaterina" />
+                    </div>
+
+                    <div class="footer-photo" data-name="nona">
+                        <img src="./img/nona.png" alt="Nona" />
+                    </div>
+                </div>
+            </div> -->
+            <div class="footer" id="footer">
+                <span class="footer-rope-anchor footer-rope-anchor-left" id="footer-rope-left"
+                    aria-hidden="true"></span>
+                <span class="footer-rope-anchor footer-rope-anchor-right" id="footer-rope-right"
+                    aria-hidden="true"></span>
+
+                <canvas class="footer-rope-canvas" aria-hidden="true"></canvas>
+                <div class="scallop-wrapper footer-scallop" style="
+    --scallop-color: #f4d5e8;
+    --cut-depth: 1.25;
+    --ellipse-ratio: 1.2;
+    --horizontal-radius: 6px;
+    --horizontal-gap: 6px;
+    --horizontal-start: 16px;
+    --horizontal-end: 16px;
+    --vertical-radius: 4px;
+    --vertical-gap: 2px;
+    --vertical-start: 16px;
+    --vertical-end: 16px;
+  ">
+                    <div class="scallop-wrapper__edge-top"></div>
+                    <div class="scallop-wrapper__edge-right"></div>
+                    <div class="scallop-wrapper__edge-bottom"></div>
+                    <div class="scallop-wrapper__edge-left"></div>
+
+                    <div class="footer-grid">
+
+                        <img class="hse" src="./img/HSE.svg" alt="">
+
+                        <div class="footer-photos" id="footer-photos">
+
+
+                            <div class="footer-photo footer-photo-kamilla" data-name="kamilla">
+                                <img src="./img/kamilla.png" alt="Kamilla" />
+                                <p class="name">Харитонова<br>
+                                    Камила</p>
+                                <img src="./img/clothespin-1.svg" class="clothespin clothespin-1" alt="" />
+                            </div>
+
+                            <div class="footer-photo footer-photo-ekaterina" data-name="ekaterina">
+                                <img src="./img/ekaterina.png" alt="Ekaterina" />
+                                <p class="name">Логунова<br>
+                                    Екатерина </p>
+                                <img src="./img/clothespin-2.svg" class="clothespin clothespin-2" alt="" />
+                            </div>
+
+                            <div class="footer-photo footer-photo-nona" data-name="nona">
+                                <img src="./img/nona.png" alt="Nona" />
+                                <p class="name">Аракелян<br>
+                                    Нона</p>
+                                <img src="./img/clothespin-3.svg" class="clothespin clothespin-3" alt="" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="./js/index.js"></script>
+</body>
+
+</html>

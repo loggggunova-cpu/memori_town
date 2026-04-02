@@ -1,0 +1,244 @@
+.control {
+  position: relative;
+  overflow: hidden;
+  min-height: clamp(180px, 24vw, 300px);
+}
+
+.control .section-title,
+.control .section-text {
+  display: none;
+}
+
+.control .section-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.control-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: clamp(8px, 1.2vw, 18px);
+  padding: clamp(10px, 1.4vw, 18px);
+}
+
+/* LEFT: speedometer */
+.control-panel > .svg-slot:first-child {
+  flex: 0 0 38%;
+  align-self: center;
+  min-width: 0;
+}
+
+.control-panel > .svg-slot:first-child svg,
+.control-panel > .svg-slot:first-child .growth-arrow-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* MIDDLE: faders */
+.control-panel > .svg-slot:nth-child(2) {
+  flex: 0 0 24%;
+  align-self: center;
+  min-width: 0;
+}
+
+.control-panel > .svg-slot:nth-child(2) svg,
+.control-panel > .svg-slot:nth-child(2) .fader-knobs {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* RIGHT: arrows */
+.control .arrows {
+  flex: 0 0 22%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: clamp(8px, 1vw, 12px);
+  align-self: center;
+  margin-bottom: 1%;
+  z-index: 3;
+  min-width: 0;
+}
+
+.train-button,
+.train-button-left,
+.train-button-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48%;
+  max-width: clamp(72px, 10vw, 150px);
+  aspect-ratio: 1 / 0.78;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.train-button img,
+.train-button-left img,
+.train-button-right img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* SPEEDOMETER NEEDLE */
+.growth-arrow-svg line {
+  stroke-dasharray: none;
+  stroke-dashoffset: 0;
+  transform-origin: 252px 218px;
+  transform: rotate(-45deg);
+  opacity: 0.2;
+}
+
+.growth-arrow-svg.arrow-animate line {
+  animation: speedometer-sweep 1.2s ease-out forwards;
+}
+
+@keyframes speedometer-sweep {
+  from {
+    transform: rotate(-45deg);
+    opacity: 0.2;
+  }
+  to {
+    transform: rotate(0deg);
+    opacity: 1;
+  }
+}
+
+/* FADERS */
+.fader-knobs rect:nth-child(4) {
+  transform-origin: 256.146px 229.681px;
+  animation: fader-a 2.1s ease-in-out infinite;
+}
+
+.fader-knobs rect:nth-child(5) {
+  transform-origin: 161.865px 193.814px;
+  animation: fader-b 1.7s ease-in-out infinite;
+}
+
+.fader-knobs rect:nth-child(6) {
+  transform-origin: 52.2125px 259.4px;
+  animation: fader-c 2.4s ease-in-out infinite;
+}
+
+@keyframes fader-a {
+  0%, 100% {
+    transform: rotate(179.8deg) translateY(0);
+  }
+  30% {
+    transform: rotate(179.8deg) translateY(80px);
+  }
+  60% {
+    transform: rotate(179.8deg) translateY(30px);
+  }
+  80% {
+    transform: rotate(179.8deg) translateY(110px);
+  }
+}
+
+@keyframes fader-b {
+  0%, 100% {
+    transform: rotate(179.8deg) translateY(60px);
+  }
+  25% {
+    transform: rotate(179.8deg) translateY(130px);
+  }
+  55% {
+    transform: rotate(179.8deg) translateY(20px);
+  }
+  75% {
+    transform: rotate(179.8deg) translateY(90px);
+  }
+}
+
+@keyframes fader-c {
+  0%, 100% {
+    transform: rotate(179.8deg) translateY(10px);
+  }
+  20% {
+    transform: rotate(179.8deg) translateY(100px);
+  }
+  50% {
+    transform: rotate(179.8deg) translateY(50px);
+  }
+  85% {
+    transform: rotate(179.8deg) translateY(140px);
+  }
+}
+
+@media (max-width: 768px) {
+  .control {
+    min-height: 180px;
+  }
+
+  .control-panel {
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .control-panel > .svg-slot:first-child {
+    flex-basis: 40%;
+  }
+
+  .control-panel > .svg-slot:nth-child(2) {
+    flex-basis: 24%;
+  }
+
+  .control .arrows {
+    flex-basis: 24%;
+    gap: 8px;
+    margin-bottom: 0;
+  }
+
+  .train-button,
+  .train-button-left,
+  .train-button-right {
+    width: 48%;
+    max-width: 90px;
+  }
+}
+
+@media (max-width: 480px) {
+  .control {
+    min-height: 150px;
+  }
+
+  .control-panel {
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .control-panel > .svg-slot:first-child {
+    flex-basis: 42%;
+  }
+
+  .control-panel > .svg-slot:nth-child(2) {
+    flex-basis: 22%;
+  }
+
+  .control .arrows {
+    flex-basis: 26%;
+    gap: 6px;
+  }
+
+  .train-button,
+  .train-button-left,
+  .train-button-right {
+    max-width: 72px;
+  }
+}

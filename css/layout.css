@@ -1,0 +1,1000 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --pink-bg: #f5d5e8;
+  --lavender: #d8c5e8;
+  --soft-purple: #e8d9f0;
+  --yellow: #ffd46b;
+  --cream: #fffef5;
+  --border-color: #000;
+
+  --gap: 10px;
+  --radius: 18px;
+  --content-max: 1920px;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: "Futura PT", "Trebuchet MS", sans-serif;
+  padding: 0;
+  overflow-x: hidden;
+  background: var(--pink-bg);
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.wrapper {
+  width: 100%;
+  padding: 10px;
+  margin: 0 auto;
+  background-color: var(--pink-bg);
+}
+
+.layout {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: minmax(0, 2.35fr) minmax(280px, 1fr);
+  grid-template-areas:
+    "city city"
+    "train rules"
+    "control image"
+    "ball-section ball-section"
+    "maze maze-rules"
+    "maze decorations"
+    "footer footer";
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  background: var(--pink-bg);
+}
+
+.layout > *,
+.ball-section > * {
+  min-width: 0;
+}
+
+/* ========= generic blocks ========= */
+
+.city,
+.train,
+.rules,
+.control,
+.image,
+.ball-rules,
+.ball-machine,
+.maze,
+.maze-rules,
+.decorations,
+.footer,
+.card {
+  position: relative;
+  overflow: hidden;
+}
+
+
+/* ========= background assets ========= */
+
+.section-bg-img,
+.card-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.section-bg-train {
+  position: absolute;
+  left: 0;
+  bottom: clamp(10px, 2vw, 30px);
+  width: 100%;
+  height: auto;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ========= text layers ========= */
+
+.section-title,
+.section-text,
+.ball-rules-title,
+.ball-rules-text,
+.maze-rules-title,
+.maze-rules-text,
+.maze-content,
+.footer-title,
+.ball-container {
+  position: relative;
+  z-index: 2;
+}
+
+.text {
+  position: relative;
+  z-index: 2;
+}
+
+.section-title,
+.ball-rules-title,
+.maze-rules-title {
+  color: var(--cream);
+  font-weight: 700;
+  font-size: clamp(18px, 2.1vw, 32px);
+  line-height: 1;
+}
+
+.section-text,
+.ball-rules-text,
+.maze-rules-text {
+  color: rgba(255, 254, 245, 0.96);
+  font-size: clamp(12px, 1.05vw, 18px);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* ========= city ========= */
+
+.city {
+  grid-area: city;
+  /* min-height: clamp(320px, 46vw, 780px); */
+}
+
+.city .section-bg-img {
+  object-fit: cover;
+}
+
+/* .city-svg,
+.city-img {
+  position: relative;
+  z-index: 1;
+} */
+
+.city-label {
+  position: absolute;
+  top: clamp(18px, 5vw, 79px);
+  left: clamp(16px, 3vw, 52px);
+  z-index: 3;
+  width: clamp(150px, 18vw, 251px);
+  padding: clamp(8px, 1vw, 12px);
+  color: var(--cream);
+  text-align: center;
+  font-size: clamp(13px, 1.1vw, 17px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+/* .film {
+  position: absolute;
+  width: 200px;
+  bottom:  5%;
+  left: 25%;
+  z-index: 4;
+} */
+
+.svg-slot {
+  width: 100%;
+  height: auto;
+}
+
+.film-strip-svg {
+  display: block;
+  /* width: 25%; */
+  height: auto;
+  position: absolute;
+  min-width: 200px;
+  max-width: 20%;
+  bottom:  5%;
+  left: 25%;
+  z-index: 4;
+}
+
+/* ========= clouds ========= */
+
+.cloud {
+  position: absolute;
+  width: clamp(42px, 7vw, 120px);
+  height: auto;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.95;
+}
+
+.city .cloud:nth-of-type(1) {
+  top: 10%;
+  left: 7%;
+}
+.city .cloud:nth-of-type(2) {
+  top: 15%;
+  right: 8%;
+}
+.city .cloud:nth-of-type(3) {
+  top: 32%;
+  right: 30%;
+}
+
+.train .cloud:nth-of-type(1) {
+  top: 10%;
+  left: 6%;
+}
+.train .cloud:nth-of-type(2) {
+  top: 16%;
+  left: 26%;
+}
+.train .cloud:nth-of-type(3) {
+  top: 9%;
+  right: 24%;
+}
+.train .cloud:nth-of-type(4) {
+  top: 20%;
+  right: 17%;
+}
+
+.train .cloud:nth-of-type(5) {
+  top: 2%;
+  left: 7%;
+}
+
+
+.train .cloud:nth-of-type(6) {
+top: 30%;
+  right: 7%;
+}
+
+.ball-rules .cloud:nth-of-type(1) {
+  top: 12%;
+  right: 18%;
+}
+.ball-rules .cloud:nth-of-type(2) {
+  bottom: 10%;
+  left: 7%;
+}
+
+/* ========= train ========= */
+
+.train {
+  grid-area: train;
+  min-height: clamp(200px, 22vw, 380px);
+}
+
+.train-main-img {
+  position: absolute;
+  left: 0;
+  bottom: clamp(8px, 1vw, 10px);
+  width: 50%;
+  height: auto;
+  z-index: 1;
+}
+
+.train-stop-image {
+  z-index: 1;
+}
+
+.train-image {
+  z-index: 2;
+}
+
+.ticket-number::before {
+  content: "1785";
+  position: absolute;
+  right: clamp(-18px, -1.5vw, -30px);
+  top: clamp(-8px, -1vw, -20px);
+  font-family: "Martian Mono", monospace;
+  font-style: normal;
+  font-weight: 500;
+  font-size: clamp(28px, 2.4vw, 50px);
+  text-align: center;
+  color: #fff;
+  transform: translateY(40px) rotate(90deg);
+  z-index: 3;
+}
+
+/* .train .section-title {
+  position: absolute;
+  top: clamp(14px, 2vw, 24px);
+  left: clamp(18px, 18vw, 194px);
+  z-index: 3;
+  max-width: min(48%, 360px);
+  text-transform: uppercase;
+} */
+
+.train .section-text {
+  position: absolute;
+  top: clamp(52px, 6vw, 92px);
+  left: clamp(18px, 18vw, 194px);
+  z-index: 3;
+  max-width: min(42%, 320px);
+}
+
+/* ========= rules ========= */
+
+.rules {
+  grid-area: rules;
+
+}
+
+.rules .section-title {
+  margin-bottom: clamp(10px, 1vw, 16px);
+  text-transform: uppercase;
+}
+
+.rules .section-text {
+  max-width: 26ch;
+}
+
+.rules-decor {
+  position: absolute;
+  width: clamp(90px, 12vw, 200px);
+  height: auto;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ========= control ========= */
+
+.control {
+  grid-area: control;
+  min-height: clamp(180px, 18vw, 300px);
+  padding: 0;
+}
+
+.control .section-bg-img {
+  object-fit: cover;
+  z-index: 1;
+}
+
+.control-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(8px, 1.5vw, 20px);
+  padding: 0 clamp(12px, 2vw, 24px);
+}
+
+.control-panel > * {
+  min-width: 0;
+}
+
+.control-part,
+.fader-knobs,
+.growth-arrow-svg,
+.arrows {
+  flex: 1 1 0;
+}
+
+.control-part {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.arrows {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(8px, 1vw, 14px);
+}
+
+.train-button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  width: clamp(44px, 6vw, 72px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.train-button img {
+  width: 100%;
+  height: auto;
+}
+
+.train-button-left,
+.train-button-right {
+  flex: 0 0 auto;
+}
+
+/* ========= image ========= */
+
+.image {
+  grid-area: image;
+  min-height: clamp(180px, 18vw, 300px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.floating-img {
+  position: absolute;
+  top: 10px;
+  left: 8px;
+  width: clamp(38px, 6vw, 56px);
+  height: auto;
+  z-index: 1;
+}
+
+/* ========= ball section ========= */
+
+.ball-section {
+  padding-top: 10px;
+  grid-area: ball-section;
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 0.9fr);
+  grid-template-areas:
+    "ball-rules ball-machine"
+    "cards ball-machine";
+  grid-template-rows: auto 1fr;
+}
+
+.ball-rules {
+  grid-area: ball-rules;
+  min-height: clamp(160px, 18vw, 260px);
+  /* padding: clamp(18px, 2vw, 28px) clamp(16px, 2vw, 24px); */
+}
+
+.ball-rules-title {
+  margin-bottom: clamp(10px, 1vw, 14px);
+}
+
+
+.cards {
+  grid-area: cards;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+}
+
+.card {
+  /* min-height: clamp(260px, 34vw, 540px); */
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.card-inner,
+.card-face {
+  width: 100%;
+  height: 100%;
+}
+
+.card-front,
+.card-back,
+.card-text {
+  transition:
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s ease;
+  will-change: transform, opacity;
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-front {
+  z-index: 1;
+  opacity: 1;
+  transform: rotateY(0deg) scale(1);
+}
+
+.card-back {
+  z-index: 2;
+  opacity: 0;
+  transform: rotateY(-180deg) scale(0.96);
+}
+
+.card-text {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 2vw, 24px);
+  text-align: center;
+  pointer-events: none;
+  font-family: "Fira Sans", sans-serif;
+  font-style: normal;
+  font-weight: 500;
+  font-size: clamp(16px, 1.8vw, 27.5243px);
+  line-height: 1.2;
+  color: #fffdfe;
+  text-shadow: 0 4.4039px 4.4039px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  transform: rotateY(-180deg) scale(0.94);
+}
+
+.card.is-flipped .card-front {
+  opacity: 0;
+  transform: rotateY(180deg) scale(0.96);
+}
+
+.card.is-flipped .card-back {
+  opacity: 1;
+  transform: rotateY(0deg) scale(1);
+}
+
+.card.is-flipped .card-text {
+  opacity: 1;
+  transform: rotateY(0deg) scale(1);
+}
+
+.card.is-returning {
+  animation: card-settle 0.45s ease;
+}
+
+@keyframes card-settle {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  35% {
+    transform: translateY(-4px) scale(1.015);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ball-machine {
+  grid-area: ball-machine;
+  min-height: clamp(380px, 44vw, 760px);
+  /* padding: clamp(18px, 2vw, 28px); */
+}
+
+.ball-machine .section-title {
+  max-width: 18ch;
+  margin: 20px auto clamp(16px, 2vw, 24px);
+  text-align: center;
+}
+
+.ball-machine-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.ball-machine > .section-bg-img {
+  object-fit: cover;
+}
+
+/* ========= maze ========= */
+
+.maze {
+  grid-area: maze;
+  min-height: clamp(320px, 34vw, 620px);
+  /* padding: clamp(14px, 2vw, 24px); */
+}
+
+.maze-content {
+  text-align: center;
+  margin-top: 10px;
+  margin-bottom: 20px;
+  color: var(--cream);
+  font-size: clamp(16px, 1.4vw, 22px);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.maze-game {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+#maze-canvas {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+}
+
+/* ========= maze rules ========= */
+
+.maze-rules {
+  grid-area: maze-rules;
+  min-height: clamp(110px, 12vw, 180px);
+  /* padding: clamp(18px, 2vw, 24px) clamp(16px, 2vw, 20px); */
+}
+
+.maze-rules > div {
+  padding: 10px;
+}
+
+.maze-rules-title {
+  margin-bottom: clamp(10px, 1vw, 14px);
+}
+
+
+
+/* new block */
+.decorations {
+  grid-area: decorations;
+  min-height: clamp(110px, 12vw, 180px);
+  
+}
+
+.decorations-title {
+  margin-bottom: clamp(10px, 1vw, 14px);
+  color: var(--cream);
+  font-weight: 700;
+  font-size: clamp(18px, 2.1vw, 32px);
+  line-height: 1;
+}
+
+.decorations-text {
+  color: rgba(255, 254, 245, 0.96);
+  font-size: clamp(12px, 1.05vw, 18px);
+  font-weight: 600;
+  line-height: 1.3;
+  max-width: 18ch;
+}
+
+
+/* ========= footer ========= */
+
+.footer {
+  grid-area: footer;
+  
+  
+}
+
+/* .footer-title {
+  position: absolute;
+  left: clamp(16px, 2vw, 20px);
+  bottom: clamp(18px, 2vw, 22px);
+  max-width: clamp(150px, 18vw, 220px);
+  color: var(--cream);
+  font-size: clamp(20px, 2vw, 32px);
+  font-weight: 700;
+  line-height: 0.92;
+  text-transform: uppercase;
+  z-index: 2;
+} */
+
+.footer-photos {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(10px, 1vw, 14px);
+  flex-wrap: wrap;
+}
+
+.footer-photo {
+  width: clamp(86px, 9vw, 116px);
+  aspect-ratio: 116 / 146;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.55);
+}
+
+.footer-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* .footer-photo:nth-child(2) {
+  transform: rotate(-7deg);
+}
+
+.footer-photo:nth-child(3) {
+  transform: rotate(-3deg);
+}
+
+.footer-photo:nth-child(4) {
+  transform: rotate(-1deg);
+} */
+
+/* ========= tablet ========= */
+
+@media (max-width: 800px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 0.9fr);
+    grid-template-areas:
+      "city city"
+      "train train"
+      "rules image"
+      "control control"
+      "ball-section ball-section"
+      "maze maze-rules"
+      "maze decorations"
+      "footer footer";
+  }
+
+  .train .section-title,
+  .train .section-text {
+    left: 42%;
+    max-width: 38%;
+  }
+
+  .ball-section {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "ball-rules"
+      "ball-machine"
+      "cards";
+  }
+
+  .ball-machine .section-title {
+    max-width: none;
+  }
+
+  .maze-rules-text,
+  .ball-rules-text,
+  .rules .section-text {
+    max-width: none;
+  }
+}
+
+/* ========= mobile ========= */
+
+@media (max-width: 699px) {
+  .wrapper {
+    padding: 8px;
+  }
+
+  .layout {
+    gap: 8px;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "city"
+      "train"
+      "rules"
+      "control"
+      "image"
+      "ball-section"
+      "maze"
+      "maze-rules"
+      "decorations"
+      "footer";
+  }
+
+  .city,
+  .train,
+  .rules,
+  .control,
+  .image,
+  .ball-rules,
+  .ball-machine,
+  .maze,
+    .decorations,
+  .maze-rules,
+  .footer {
+    border-radius: 0;
+  }
+
+  .city {
+    /* min-height: 260px; */
+  }
+/* 
+  .film,
+  .rules-decor {
+    display: none;
+  } */
+
+  .train {
+    min-height: 230px;
+  }
+
+  .train-main-img {
+    width: 72%;
+  }
+
+  .train .section-title,
+  .train .section-text {
+    position: absolute;
+    left: auto;
+    right: 12px;
+    max-width: 42%;
+    text-align: right;
+  }
+
+  .train .section-title {
+    top: 12px;
+  }
+
+  .train .section-text {
+    top: 56px;
+  }
+
+  .ticket-number::before {
+    display: none;
+  }
+
+  .control {
+    min-height: 140px;
+  }
+
+  .control-panel {
+    gap: 10px;
+    padding: 0 12px;
+  }
+
+  .arrows {
+    gap: 8px;
+  }
+
+  .image {
+    min-height: 160px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    min-height: 240px;
+  }
+
+  .ball-machine {
+    min-height: 280px;
+    /* padding: 16px 14px; */
+  }
+
+  .maze {
+    min-height: 260px;
+  }
+
+  /* .maze-rules {
+    min-height: auto;
+  } */
+
+  .footer {
+    justify-content: center;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    
+  }
+
+  .footer-title {
+    left: 16px;
+    right: 16px;
+    top: 16px;
+    bottom: auto;
+    max-width: none;
+  }
+
+  .footer-photos {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .cloud {
+    width: clamp(34px, 12vw, 70px);
+    opacity: 0.82;
+  }
+}
+
+/* ========= very small ========= */
+
+@media (max-width: 420px) {
+  .wrapper {
+    padding: 6px;
+  }
+
+  .layout {
+    gap: 6px;
+  }
+
+  .train .section-title,
+  .train .section-text {
+    max-width: 46%;
+  }
+
+  .card-text {
+    padding: 14px;
+  }
+
+  .footer {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .rules {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .layout {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "city"
+      "rules"
+      "train"
+      "control"
+      "image"
+      "ball-section"
+      "maze-rules"
+      "maze"
+      "decorations"
+      "footer";
+  }
+}
+
+/* .decorations .photo-card {
+  margin-left: auto;
+  margin-right: 20px;
+}
+
+.decorations .photo-camera {
+  margin-left: 20px;
+  margin-bottom: 70px;
+} */
+
+
+
+.decorations {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas:
+    ". card"
+    "camera ."
+    ". .";
+  align-content: start;
+  align-items: start;
+  width: 100%;
+  height: 100%;
+  padding: clamp(16px, 2vw, 28px);
+  row-gap: clamp(10px, 1.8vw, 24px);
+  column-gap: clamp(10px, 1.8vw, 24px);
+}
+
+.decorations .photo-card {
+  grid-area: card;
+  justify-self: end;
+  align-self: start;
+  width: clamp(110px, 42%, 280px);
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.decorations .photo-camera {
+  grid-area: camera;
+  justify-self: start;
+  align-self: start;
+  width: clamp(170px, 72%, 460px);
+  max-width: 100%;
+  height: auto;
+  display: block;
+  transform: translateY(clamp(-8px, -1vw, -2px));
+}

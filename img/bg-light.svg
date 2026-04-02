@@ -1,0 +1,10 @@
+<svg width="232" height="175" viewBox="0 0 232 175" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M231.1 174.45C199.288 173.175 109.141 171.389 3.05174 174.45H0V115.586C0 115.586 20.1235 116.988 33.0143 117.941C56.4239 119.671 70.1256 128.48 92.9393 122.65C105.304 119.49 110.295 110.891 122.902 109.11C141.401 106.498 150.762 127.065 168.955 122.65C180.313 119.894 183.324 109.141 194.756 106.756C209.043 103.775 231.1 115.586 231.1 115.586V174.45Z" fill="url(#paint0_linear_886_3)"/>
+<ellipse cx="84.968" cy="74.1926" rx="71.9367" ry="74.1926" fill="#ECE1A3"/>
+<defs>
+<linearGradient id="paint0_linear_886_3" x1="0" y1="140.362" x2="231.1" y2="140.362" gradientUnits="userSpaceOnUse">
+<stop stop-color="#ECE1A3"/>
+<stop offset="1" stop-color="#F8F1CA"/>
+</linearGradient>
+</defs>
+</svg>

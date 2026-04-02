@@ -1,0 +1,342 @@
+.ball-machine {
+    grid-area: ball-machine;
+     /* min-height: 680px; */
+    /* background-color: #cbbce6; */
+    /* padding: 16px 12px 24px 12px; */
+}
+
+.ball-machine > div {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-bottom: 30px;
+}
+
+
+.ball-machine .section-title {
+    text-align: center;
+    color: var(--cream);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 18px;
+}
+
+.generator-main-img {
+    display: block;
+    width: 94%;
+    max-width: 320px;
+    margin: 8px auto 0;
+    position: relative;
+    z-index: 2;
+}
+
+.ball-container {
+    display: none;
+}
+
+
+.ball-machine > g[filter^="url(#filter"] {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: filter 0.25s ease;
+}
+
+.ball-machine > g[filter^="url(#filter"].is-active {
+  animation: ball-click-burst 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: brightness(1.08) drop-shadow(0 0 10px rgba(255, 236, 150, 0.7));
+}
+
+.ball-machine > g[filter^="url(#filter"].is-active ellipse,
+.ball-machine > g[filter^="url(#filter"].is-active circle,
+.ball-machine > g[filter^="url(#filter"].is-active path {
+  animation: ball-inner-flash 0.65s ease;
+}
+
+.ball-machine > g[filter^="url(#filter"] {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform, filter;
+}
+
+.ball-machine > g[filter^="url(#filter"].is-active {
+  animation: ball-click-burst 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ball-machine > g[filter^="url(#filter"].is-active * {
+  animation: ball-inner-flash 0.65s ease;
+}
+
+@keyframes ball-click-burst {
+  0% {
+    transform: scale(1) translateY(0) rotate(0deg);
+    filter: brightness(1);
+  }
+  18% {
+    transform: scale(0.82) translateY(0) rotate(-8deg);
+    filter: brightness(1);
+  }
+  42% {
+    transform: scale(1.28) translateY(-18px) rotate(10deg);
+    filter: brightness(1.2);
+  }
+  65% {
+    transform: scale(0.94) translateY(3px) rotate(-6deg);
+    filter: brightness(1.05);
+  }
+  82% {
+    transform: scale(1.08) translateY(-4px) rotate(3deg);
+    filter: brightness(1.12);
+  }
+  100% {
+    transform: scale(1) translateY(0) rotate(0deg);
+    filter: brightness(1);
+  }
+}
+
+@keyframes ball-inner-flash {
+  0% {
+    opacity: 1;
+  }
+  25% {
+    opacity: 0.75;
+  }
+  45% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.memory-popup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(20, 16, 18, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.28s ease, visibility 0.28s ease;
+}
+
+.memory-popup-overlay.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+
+
+.memory-popup {
+  position: relative;
+  width: min(844px, 92vw);
+  min-height: min(484px, 80vh);
+  padding: 72px 72px 56px;
+  box-sizing: border-box;
+  background: transparent;
+  box-shadow: 0 5px 5px rgba(0, 0, 0, 0.25);
+  border-radius: 28px;
+  transform: translateY(24px) scale(0.96);
+  transition: transform 0.3s ease;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.memory-popup-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.memory-popup-bg-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.memory-popup-content,
+.memory-popup-close {
+  position: relative;
+  z-index: 1;
+}
+
+.memory-popup-overlay.is-visible .memory-popup {
+  transform: translateY(0) scale(1);
+}
+
+.memory-popup::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(142, 90, 90, 0.5);
+  pointer-events: none;
+}
+
+.memory-popup-content {
+  position: relative;
+  z-index: 1;
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.memory-popup-text {
+  max-width: 742px;
+  margin: 0;
+  font-family: "Fira Sans", sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  font-size: clamp(28px, 4vw, 68px);
+  line-height: 1.2;
+  text-align: center;
+  color: #ffffff;
+  text-shadow: 0 5px 5px rgba(0, 0, 0, 0.25);
+}
+
+.memory-popup-close {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 2;
+  width: 61px;
+  height: 61px;
+  border: 0;
+  border-radius: 50%;
+  background: #ece1a3;
+  box-shadow: 0 5px 5px rgba(0, 0, 0, 0.25);
+  font-family: "Martian Mono", monospace;
+  font-size: 42px;
+  line-height: 1;
+  color: #fff3f3;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.memory-popup-close:hover {
+  transform: scale(1.05);
+}
+
+.memory-popup-close:active {
+  transform: scale(0.97);
+}
+
+.ball-machine {
+  display: block;
+  width: 100%;
+  
+  /* max-width: 100%; */
+  /* height: auto; */
+}
+
+.ball-machine > g[filter^="url(#filter"] {
+  cursor: pointer;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: floatBall 2.8s cubic-bezier(.45, .05, .55, .95) infinite;
+  transition: transform 0.28s cubic-bezier(.22, 1, .36, 1);
+  will-change: transform;
+}
+
+.ball-machine > g[filter="url(#filter0_d_474_14479)"] { animation-delay: 0s; }
+.ball-machine > g[filter="url(#filter1_d_474_14479)"] { animation-delay: 0.18s; }
+.ball-machine > g[filter="url(#filter2_d_474_14479)"] { animation-delay: 0.36s; }
+.ball-machine > g[filter="url(#filter3_d_474_14479)"] { animation-delay: 0.54s; }
+.ball-machine > g[filter="url(#filter4_d_474_14479)"] { animation-delay: 0.72s; }
+.ball-machine > g[filter="url(#filter5_d_474_14479)"] { animation-delay: 0.9s; }
+.ball-machine > g[filter="url(#filter6_d_474_14479)"] { animation-delay: 1.08s; }
+
+.ball-machine > g[filter^="url(#filter"]:hover {
+  transform: translateY(-6px) scale(1.1) rotate(-4deg);
+}
+
+.ball-machine > g[filter^="url(#filter"].is-active {
+  animation: none;
+  transform: scale(0.88);
+}
+
+@keyframes floatBall {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  18% {
+    transform: translateY(-10px) rotate(-4deg) scale(1.03, 0.98);
+  }
+  38% {
+    transform: translateY(-18px) rotate(5deg) scale(0.98, 1.04);
+  }
+  58% {
+    transform: translateY(-8px) rotate(-3deg) scale(1.02, 0.99);
+  }
+  78% {
+    transform: translateY(-14px) rotate(3deg) scale(0.99, 1.03);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+.ball-machine path:nth-child(2) {
+  transform-origin: 346px 371px;
+  animation: sand-top 4s ease-in-out infinite;
+}
+
+.ball-machine path:nth-child(6) {
+  transform-origin: 346px 371px;
+  animation: sand-bottom 3.3s ease-in-out infinite;
+  animation-delay: -1.2s;
+}
+
+@keyframes sand-top {
+  0%         { transform: rotate(0deg)   translateY(0px)   scaleX(1); }
+  15%        { transform: rotate(3deg)   translateY(6px)   scaleX(1.04); }
+  35%        { transform: rotate(-2deg)  translateY(2px)   scaleX(0.97); }
+  55%        { transform: rotate(4deg)   translateY(8px)   scaleX(1.05); }
+  75%        { transform: rotate(-1deg)  translateY(3px)   scaleX(0.98); }
+  100%       { transform: rotate(0deg)   translateY(0px)   scaleX(1); }
+}
+
+@keyframes sand-bottom {
+  0%         { transform: rotate(0deg)   translateY(0px)   scaleX(1)    scaleY(1); }
+  20%        { transform: rotate(-3deg)  translateY(10px)  scaleX(1.06) scaleY(0.96); }
+  40%        { transform: rotate(2deg)   translateY(4px)   scaleX(0.98) scaleY(1.02); }
+  60%        { transform: rotate(-4deg)  translateY(12px)  scaleX(1.07) scaleY(0.95); }
+  80%        { transform: rotate(1deg)   translateY(6px)   scaleX(0.99) scaleY(1.01); }
+  100%       { transform: rotate(0deg)   translateY(0px)   scaleX(1)    scaleY(1); }
+}
+
+.ball-machine ellipse:first-of-type {
+  transform-origin: 346px 371px;
+  animation: sand-top 4s ease-in-out infinite;
+  animation-delay: -0.3s;
+}
+
+.ball-machine circle:nth-of-type(10) {
+  transform-origin: 346px 371px;
+  animation: sand-bottom 3.3s ease-in-out infinite;
+  animation-delay: -0.8s;
+}
+
+.ball-machine path:nth-child(9) {
+  transform-origin: 346px 371px;
+  animation: sand-top 4s ease-in-out infinite;
+  animation-delay: -1.5s;
+}
+
+.ball-machine circle:nth-of-type(11) {
+  transform-origin: 346px 371px;
+  animation: sand-bottom 3.3s ease-in-out infinite;
+  animation-delay: -2.1s;
+}
+
+
+.ball-machine-wrapper {
+
+}

@@ -1,0 +1,84 @@
+.train {
+    grid-area: train;
+    min-height: 189px;
+    max-width: 100%;
+    /* min-height: clamp(180px, 24vw, 300px); */
+     aspect-ratio: 681.77 / 229.48;
+}
+
+.train-scallop {
+    background: #d5c4f1;
+    padding: 50px;
+}
+
+.scallop-wrapper {
+    height: 100%;
+}
+.train-stop-image {
+        position: absolute;
+    left: 0;
+    bottom: 10px;
+    width: 50%;
+    height: auto;
+    z-index: 1;
+}
+
+.train {
+  position: relative;
+  overflow: hidden;
+}
+
+.train-image,
+.train-stop-image {
+  will-change: transform;
+}
+
+.train-image {
+  transition: transform 0.5s ease;
+}
+
+.train-main-img {
+    position: absolute;
+    left: 0;
+    bottom: 10px;
+    width: 50%;
+    height: auto;
+    z-index: 1;
+}
+
+/* .train .section-title {
+    position: absolute;
+    top: 15px;
+    left: 194px;
+    color: var(--cream);
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+} */
+
+.train .section-title {
+  width: fit-content;
+  display: block;
+  margin: auto;
+}
+
+.train .section-text {
+    display: none;
+}
+
+
+.train-image.move-right {
+  animation: moveRight 2s forwards; /* Adjust duration as needed */
+}
+
+@keyframes moveRight {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(500px); /* Adjust distance as needed */
+  }
+}
+
